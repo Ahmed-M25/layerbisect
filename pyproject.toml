@@ -1,0 +1,32 @@
+[project]
+name = "layerbisect"
+version = "0.0.1"
+description = "Find the first layer where two runs of the same model stop matching."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "rich",
+    "torch",
+    "transformers",
+]
+
+[project.scripts]
+layerbisect = "layerbisect.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
